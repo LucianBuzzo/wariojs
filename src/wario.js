@@ -1,6 +1,7 @@
 import rps from './patterns';
 
 function getNested(obj, key) {
+  if (obj == null) { return undefined; }
   const parts = key.split('.');
   const realKey = parts[0];
   const attribute = obj[realKey];
@@ -16,6 +17,7 @@ function parseEach(string, obj) {
   const parsed = string.match(pattern).reduce((result, m) => {
     let key = m.match(rps.each.matchAttribute)[1];
     let matchVal = getNested(obj, key);
+    if (!Array.isArray(matchVal)) { matchVal = []; }
     let newText = matchVal.map((value) => {
       return replaceValues(m.replace(rps.each.replace, ''), value);
     });
