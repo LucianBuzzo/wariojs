@@ -62,5 +62,21 @@ describe('Wario', () => {
       expect(wario(template, object)).to.equal('Wario has a yellow hat. His favourite sandwich contains: bacon and lettuce and tomatoes and no mayonnaise.');
     });
 
+    it('should not throw when nested attributes are missing', () => {
+      const object = {
+        character: {}
+      };
+      const template = '{{character.color.primary}}';
+      expect(() => wario(template, object)).to.not.throw();
+      expect(wario(template, object)).to.equal('undefined');
+    });
+
+    it('should not throw when #each target is missing', () => {
+      const object = {};
+      const template = 'Hello {{#each foods}}{{name}} {{/each}}!';
+      expect(() => wario(template, object)).to.not.throw();
+      expect(wario(template, object)).to.equal('Hello !');
+    });
+
   });
 });
